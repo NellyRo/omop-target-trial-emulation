@@ -256,6 +256,15 @@ The container downloads and verifies the data, builds the cohort, runs the causa
 * **The drug vocabulary depends on RxNav**, because the demo doesn't include the standard OMOP vocabularies. With the full Athena vocabularies, the same logic would use RxNorm ingredient concept sets.
 * The 1-hour baseline window keeps confounders strictly pre-treatment, but it means 22–39% of vitals and labs had to be imputed.
 
+## 9. Data pitfalls caught during development
+
+Two definitions were corrected during development, before any results were produced. Both are easy traps for anyone working with this dataset:
+
+1. **Empty birth dates.** Age was first computed from `person.birth_datetime`, which is empty for every patient in this extract. Every age was therefore missing, and the age criterion excluded the whole cohort. Age is now computed from `year_of_birth` (with `month_of_birth` / `day_of_birth` where present).
+2. **Heparin flushes counted as treatment.** The first anticoagulant definition excluded products named "flush" or "lock" but not **heparin 10 units/mL prefilled syringes** (127 records), which are line flushes, not anticoagulation. They are now excluded along with 100 units/mL syringes and dialysis or dwell routes, and a unit test covers the rule.
+
+The overlap-weight analysis in section 3 is a separate case. It was added after the primary balance diagnostics, and the README says so there.
+
 ## Data, references & licences
 
 * **MIMIC-IV demo data in the OMOP Common Data Model, v0.9** (PhysioNet, Open Database License): https://physionet.org/content/mimic-iv-demo-omop/0.9/

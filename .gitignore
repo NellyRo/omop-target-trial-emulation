@@ -1,0 +1,14 @@
+# Data: PhysioNet downloads, RxNav lookup and processed cohort are reproducible via src/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

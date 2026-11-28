@@ -1,0 +1,156 @@
+{
+  "flow": [
+    {
+      "step": "Patients with an ICU stay (first stay per patient)",
+      "patients": 100
+    },
+    {
+      "step": "Age >= 18 at ICU admission",
+      "patients": 100
+    },
+    {
+      "step": "Alive and still hospitalised at t0 (ICU admission + 24 h)",
+      "patients": 98
+    },
+    {
+      "step": "New users: no systemic anticoagulant in the hospitalisation before ICU admission + 1 h",
+      "patients": 67
+    }
+  ],
+  "n_eligible": 67,
+  "treated": 36,
+  "untreated": 31,
+  "treated_share": 0.537,
+  "both_arms_at_least_25pct": true,
+  "first_drug_in_treated_arm": {
+    "heparin sodium, porcine 5000 unt/ml injectable solution": 31,
+    "5% dextrose heparin base": 5
+  },
+  "first_dose_route": {
+    "SC": 30,
+    "IV": 6
+  },
+  "hours_to_first_dose_median": 3.6,
+  "outcomes": {
+    "death_28d": {
+      "events": 8,
+      "treated": 4,
+      "untreated": 4
+    },
+    "not_discharged_alive_7d": {
+      "events": 30,
+      "treated": 16,
+      "untreated": 14
+    }
+  },
+  "baseline_missing_share_before_imputation": {
+    "heart_rate": 0.224,
+    "map": 0.224,
+    "resp_rate": 0.224,
+    "spo2": 0.224,
+    "creatinine": 0.299,
+    "platelets": 0.269,
+    "hemoglobin": 0.269,
+    "wbc": 0.269,
+    "lactate": 0.388
+  },
+  "exposure_candidates_first_24h_first_icu_stays": [
+    {
+      "drug_class": "opioid",
+      "patients": 69,
+      "share": 0.69
+    },
+    {
+      "drug_class": "antibacterial",
+      "patients": 60,
+      "share": 0.6
+    },
+    {
+      "drug_class": "anticoagulant (systemic)",
+      "patients": 55,
+      "share": 0.55
+    },
+    {
+      "drug_class": "insulin",
+      "patients": 51,
+      "share": 0.51
+    },
+    {
+      "drug_class": "vasopressor",
+      "patients": 42,
+      "share": 0.42
+    },
+    {
+      "drug_class": "beta blocker",
+      "patients": 41,
+      "share": 0.41
+    },
+    {
+      "drug_class": "statin",
+      "patients": 32,
+      "share": 0.32
+    },
+    {
+      "drug_class": "loop diuretic",
+      "patients": 24,
+      "share": 0.24
+    },
+    {
+      "drug_class": "proton pump inhibitor",
+      "patients": 23,
+      "share": 0.23
+    }
+  ],
+  "top_measurement_concepts": {
+    "Heart Rate": 18362,
+    "Respiratory Rate": 18336,
+    "O2 saturation pulseoxymetry": 17683,
+    "Heart Rhythm": 12441,
+    "Arterial Blood Pressure mean": 9250,
+    "Arterial Blood Pressure systolic": 9167,
+    "Arterial Blood Pressure diastolic": 9166,
+    "Non Invasive Blood Pressure diastolic": 8373,
+    "Non Invasive Blood Pressure systolic": 8371,
+    "Non Invasive Blood Pressure mean": 8366,
+    "Temperature Fahrenheit": 3370,
+    "GCS - Eye Opening": 3268,
+    "GCS - Verbal Response": 3260,
+    "GCS - Motor Response": 3245,
+    "lab itemid 50971": 2978,
+    "lab itemid 50983": 2963,
+    "lab itemid 50912": 2959,
+    "lab itemid 50902": 2940,
+    "lab itemid 51006": 2930,
+    "Abdominal Assessment": 2893
+  },
+  "design": {
+    "t0": "ICU admission + 24 h",
+    "treatment_window_hours": [
+      1,
+      24
+    ],
+    "baseline_window_hours": [
+      -24,
+      1
+    ],
+    "follow_up_days": 28,
+    "confounders": [
+      "age",
+      "male",
+      "prior_comorbidity_count",
+      "prior_admissions",
+      "surgical_icu",
+      "heart_rate",
+      "map",
+      "resp_rate",
+      "spo2",
+      "creatinine",
+      "platelets",
+      "hemoglobin",
+      "wbc",
+      "lactate",
+      "vitals_missing",
+      "labs_missing"
+    ]
+  }
+}

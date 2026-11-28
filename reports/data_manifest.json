@@ -1,0 +1,72 @@
+{
+  "pinned_utc": "2026-11-28T17:44:11+00:00",
+  "dataset": "MIMIC-IV demo data in the OMOP CDM v0.9 (PhysioNet)",
+  "files": {
+    "person.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/person.csv",
+      "sha256": "f816b5c57d8b13858a3c924e2cf8d30d838f2eb5e50ffcf74f0339448d0e831f",
+      "bytes": 8380,
+      "matches_physionet_published_sha256": true
+    },
+    "visit_occurrence.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/visit_occurrence.csv",
+      "sha256": "ee4f46e12beef45ae0447277b291b0b6af64f3f74207cfc48a92d15bfd5c16f2",
+      "bytes": 151595,
+      "matches_physionet_published_sha256": true
+    },
+    "visit_detail.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/visit_detail.csv",
+      "sha256": "453cc7b767e9b6755956f2b1fa2da95219a1263970014a7928468b6bc2109a69",
+      "bytes": 3824351,
+      "matches_physionet_published_sha256": true
+    },
+    "condition_occurrence.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/condition_occurrence.csv",
+      "sha256": "1eb2a5a62c3cc30816fa49f92910e7d63fa55910c27b26a05e3e704ebf13f4e1",
+      "bytes": 2788295,
+      "matches_physionet_published_sha256": true
+    },
+    "drug_exposure.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/drug_exposure.csv",
+      "sha256": "f3805d399ec2b44ab33c49c8ed81fa03e2092275e67d6d38397573ea0d52068f",
+      "bytes": 3449419,
+      "matches_physionet_published_sha256": true
+    },
+    "measurement.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/measurement.csv",
+      "sha256": "c00f9e13e0fcaee304ea90da4898bd9d075912eea8b92455516df4e975387ed1",
+      "bytes": 49830410,
+      "matches_physionet_published_sha256": true
+    },
+    "death.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/death.csv",
+      "sha256": "c24291bf78df8673e4c352e01ab5ea8db6989135228c348130c54f2d3f132db4",
+      "bytes": 1054,
+      "matches_physionet_published_sha256": true
+    },
+    "observation_period.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/observation_period.csv",
+      "sha256": "b0c263713d3bc71059e9673a9890f855171ab94e14355afba517c96a0c4109f8",
+      "bytes": 6991,
+      "matches_physionet_published_sha256": true
+    },
+    "care_site.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/care_site.csv",
+      "sha256": "b69af64540f58b3a8a52dc07bf710315b3a376af242afab7ad9d7b4cf47c92b2",
+      "bytes": 2874,
+      "matches_physionet_published_sha256": true
+    },
+    "2b_concept.csv": {
+      "url": "https://physionet.org/files/mimic-iv-demo-omop/0.9/1_omop_data_csv/2b_concept.csv",
+      "sha256": "c18c0597de0d302e9677b4c7bcc56746b15dfeca3431006a60310945299595e7",
+      "bytes": 514903,
+      "matches_physionet_published_sha256": true
+    },
+    "ndc_rxnav.json": {
+      "url": "https://rxnav.nlm.nih.gov/REST/ndcstatus.json?ndc=<11-digit NDC>",
+      "sha256": "17e70d31728a95d03e628faa4518ea35fe7859515a0bd0a3b741c2cb2bba391a",
+      "bytes": 159390,
+      "ndc_count": 1232
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Pinned versions used to produce the committed reports/ (Python 3.13).
+# lifelines 0.30 requires pandas < 3, hence pandas 2.3.3.
+numpy==2.5.3
+pandas==2.3.3
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+lifelines==0.30.3
+autograd==1.9.1
+autograd-gamma==0.5.0
+formulaic==1.2.2
+matplotlib==3.11.2
+requests==2.34.2
+pytest==9.1.1

@@ -1,0 +1,281 @@
+{
+  "generated_utc": "2026-11-28T17:57:12+00:00",
+  "cohort": {
+    "n": 67,
+    "treated": 36,
+    "control": 31
+  },
+  "propensity": {
+    "model": "L2-penalised logistic regression (C=1) on standardised confounders",
+    "confounders": [
+      "age",
+      "male",
+      "prior_comorbidity_count",
+      "prior_admissions",
+      "surgical_icu",
+      "heart_rate",
+      "map",
+      "resp_rate",
+      "spo2",
+      "creatinine",
+      "platelets",
+      "hemoglobin",
+      "wbc",
+      "lactate",
+      "vitals_missing",
+      "labs_missing"
+    ],
+    "ps_min": 0.0022,
+    "ps_max": 0.9935,
+    "ps_by_arm": {
+      "treated": [
+        0.2537,
+        0.6801,
+        0.9935
+      ],
+      "control": [
+        0.0022,
+        0.3267,
+        0.8048
+      ]
+    },
+    "common_support": [
+      0.2537,
+      0.8048
+    ],
+    "patients_outside_common_support": 22
+  },
+  "weights": {
+    "type": "stabilised IPTW, truncated at 1st/99th percentiles",
+    "mean": 0.8998,
+    "min": 0.4838,
+    "max": 2.2039,
+    "mean_untruncated": 0.902,
+    "max_untruncated": 2.3709,
+    "ess_treated": 30.6747,
+    "ess_control": 24.7671
+  },
+  "balance": {
+    "smd_unweighted": {
+      "age": 0.0909,
+      "male": -0.2151,
+      "prior_comorbidity_count": -0.4768,
+      "prior_admissions": -0.2098,
+      "surgical_icu": -0.2571,
+      "heart_rate": 0.0851,
+      "map": 0.3914,
+      "resp_rate": 0.4434,
+      "spo2": -0.1446,
+      "creatinine": 0.1949,
+      "platelets": 0.533,
+      "hemoglobin": 0.3913,
+      "wbc": 0.2447,
+      "lactate": -0.0652,
+      "vitals_missing": -0.5927,
+      "labs_missing": -0.0543
+    },
+    "smd_weighted": {
+      "age": 0.0142,
+      "male": -0.0428,
+      "prior_comorbidity_count": -0.2557,
+      "prior_admissions": -0.0816,
+      "surgical_icu": -0.0278,
+      "heart_rate": 0.0202,
+      "map": 0.1875,
+      "resp_rate": 0.1837,
+      "spo2": -0.121,
+      "creatinine": 0.1492,
+      "platelets": 0.2833,
+      "hemoglobin": 0.1049,
+      "wbc": 0.1162,
+      "lactate": -0.0138,
+      "vitals_missing": -0.1158,
+      "labs_missing": -0.0831
+    },
+    "max_abs_smd_unweighted": 0.5927,
+    "max_abs_smd_weighted": 0.2833,
+    "n_confounders_abs_smd_below_0.10_weighted": 7,
+    "smd_overlap_weighted": {
+      "age": 0.0214,
+      "male": -0.0231,
+      "prior_comorbidity_count": -0.0749,
+      "prior_admissions": 0.019,
+      "surgical_icu": -0.0145,
+      "heart_rate": -0.0081,
+      "map": 0.0273,
+      "resp_rate": 0.0378,
+      "spo2": 0.003,
+      "creatinine": 0.0377,
+      "platelets": 0.0499,
+      "hemoglobin": 0.0381,
+      "wbc": 0.0147,
+      "lactate": -0.0079,
+      "vitals_missing": -0.0415,
+      "labs_missing": -0.0244
+    },
+    "max_abs_smd_overlap_weighted": 0.0749,
+    "n_confounders": 16
+  },
+  "effects": {
+    "death_28d": {
+      "label": "28-day all-cause mortality (primary)",
+      "events_treated": 4,
+      "events_control": 4,
+      "n_treated": 36,
+      "n_control": 31,
+      "estimates": {
+        "crude_rd": -0.0179,
+        "overlap_r1": 0.0772,
+        "overlap_r0": 0.0592,
+        "overlap_rd": 0.0179,
+        "overlap_rr": 1.303,
+        "iptw_r1": 0.101,
+        "iptw_r0": 0.0809,
+        "iptw_rd": 0.0201,
+        "iptw_rr": 1.2484,
+        "aipw_r1": 0.1201,
+        "aipw_r0": 0.1122,
+        "aipw_rd": 0.0079,
+        "aipw_rr": 1.0699
+      },
+      "bootstrap_ci95": {
+        "crude_rd": [
+          -0.1763,
+          0.1316
+        ],
+        "iptw_rd": [
+          -0.1076,
+          0.1296
+        ],
+        "iptw_rr": [
+          0.1578,
+          6.4234
+        ],
+        "aipw_rd": [
+          -0.0794,
+          0.1016
+        ],
+        "aipw_rr": [
+          0.4939,
+          2.7624
+        ],
+        "aipw_r1": [
+          0.04,
+          0.2189
+        ],
+        "aipw_r0": [
+          0.0321,
+          0.2153
+        ],
+        "overlap_rd": [
+          -0.0878,
+          0.1418
+        ],
+        "overlap_rr": [
+          0.0123,
+          19.3778
+        ],
+        "successful_resamples": 2000
+      },
+      "e_value": {
+        "aipw_rr_point": 1.3435,
+        "aipw_rr_ci_limit": 1.0
+      }
+    },
+    "not_discharged_alive_7d": {
+      "label": "Not discharged alive by day 7 (secondary)",
+      "events_treated": 16,
+      "events_control": 14,
+      "n_treated": 36,
+      "n_control": 31,
+      "estimates": {
+        "crude_rd": -0.0072,
+        "overlap_r1": 0.3768,
+        "overlap_r0": 0.4688,
+        "overlap_rd": -0.0919,
+        "overlap_rr": 0.8039,
+        "iptw_r1": 0.3962,
+        "iptw_r0": 0.4673,
+        "iptw_rd": -0.0711,
+        "iptw_rr": 0.8479,
+        "aipw_r1": 0.404,
+        "aipw_r0": 0.5079,
+        "aipw_rd": -0.1039,
+        "aipw_rr": 0.7954
+      },
+      "bootstrap_ci95": {
+        "crude_rd": [
+          -0.2428,
+          0.2345
+        ],
+        "iptw_rd": [
+          -0.3147,
+          0.2031
+        ],
+        "iptw_rr": [
+          0.4666,
+          1.6727
+        ],
+        "aipw_rd": [
+          -0.3804,
+          0.1911
+        ],
+        "aipw_rr": [
+          0.4167,
+          1.58
+        ],
+        "aipw_r1": [
+          0.2496,
+          0.5706
+        ],
+        "aipw_r0": [
+          0.2857,
+          0.7248
+        ],
+        "overlap_rd": [
+          -0.3895,
+          0.2038
+        ],
+        "overlap_rr": [
+          0.3743,
+          1.7474
+        ],
+        "successful_resamples": 2000
+      },
+      "e_value": {
+        "aipw_rr_point": 1.826,
+        "aipw_rr_ci_limit": 1.0
+      }
+    }
+  },
+  "survival": {
+    "cox": {
+      "hr": 1.2566,
+      "ci95": [
+        0.2874,
+        5.4932
+      ],
+      "p_value": 0.7616,
+      "robust_se": true,
+      "schoenfeld_ph_test_p": 0.9618,
+      "events": 8,
+      "e_value_point": 1.8244,
+      "e_value_ci_limit": 1.0
+    },
+    "survival_at_28d": {
+      "treated_weighted": 0.899,
+      "treated_unweighted": 0.8889,
+      "control_weighted": 0.9191,
+      "control_unweighted": 0.871
+    }
+  },
+  "settings": {
+    "bootstrap_resamples": 2000,
+    "seed": 42,
+    "trim_percentiles": [
+      1,
+      99
+    ],
+    "follow_up_days": 28
+  }
+}

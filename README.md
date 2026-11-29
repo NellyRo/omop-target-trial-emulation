@@ -1,5 +1,17 @@
 # Target Trial Emulation on OMOP: Early Anticoagulation in the ICU
 
+## At a glance
+
+| | |
+|---|---|
+| **Question** | Does starting anticoagulation within 24 hours of ICU admission change 28-day mortality? (target trial emulation) |
+| **Data** | MIMIC-IV Demo in the OMOP Common Data Model v0.9 (PhysioNet): 67 eligible new users, 36 treated. |
+| **Methods** | Target trial emulation (synchronised time zero, new-user design), propensity scores, stabilised IPTW, AIPW with bootstrap CIs, overlap weights, weighted Kaplan-Meier and Cox, E-values. |
+| **Key result** | No detectable effect: risk difference **+0.8 points** (95% CI −7.9 to +10.2), hazard ratio 1.26 (0.29–5.49), with only 8 deaths. This is a methods demonstration, not clinical evidence. |
+| **Engineering** | 15 tests (immortal-time bias, weights, end-to-end estimates), Docker. |
+
+![Covariate balance (Love plot)](reports/love_plot_smd.png)
+
 A reproducible, CPU-only **real-world evidence** pipeline. It emulates a randomised trial of **starting anticoagulation within the first 24 hours of ICU admission** versus not starting it, using the public **MIMIC-IV Demo in the OMOP Common Data Model** (PhysioNet, v0.9). The pipeline:
 
 1. downloads the OMOP CDM tables and verifies them against PhysioNet's published SHA-256 sums;
